@@ -1,88 +1,70 @@
-import { useEffect, useState } from "react";
-import { FaStar } from "react-icons/fa";
-import { useParams } from "react-router-dom"
-import { useCart } from "../context/CartContext";
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { getMenuItemById } from '../services/api';
+import useCart from '../hooks/UseCart';
 
-export default function ProductDetails() {
+function ProductDetails() {
   const { id } = useParams();
-  const [product , setProduct] = useState(null);
-  const [isLoading , setIsloading] = useState(true);
+  const [item, setItem] = useState(null);
+  const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
-  
-  const handelAdding = () =>{
-    console.log("handelAdding")
-    let product2 = {
-      id: id , 
-      title: product.name,
-      price: product.price,
-      image: product.image
+
+  useEffect(function () {
+    async function fetchItem() {
+      let data = await getMenuItemById(parseInt(id));
+      setItem(data);
+      setLoading(false);
     }
-    addToCart(product2)
-  }
+    fetchItem();
+  }, [id]);
 
-
-  function discount(price, percent) {
-    let discountValue = price * percent; // 100 * 0.1 == 10
-    let result = price - discountValue;
-    return result.toFixed(2);
-  }
-
-  useEffect(()=>{
-      fetch(`https://dummyjson.com/products/${id}`)
-        .then((res)=> res.json())
-        .then((data) => {
-          console.log(data)
-          setProduct(data);
-          setIsloading(false);
-        })
+  function handleAddToCart() {
+    if (item) {
+      addToCart(item);
     }
-  ,[]);
-
-  if (isLoading) {
-    return <div className="flex justify-center items-center w-full h-screen">
-      Data is loading....
-    </div>
   }
 
+  if (loading) {
+    return <div className="text-center py-20 text-gray-500">Loading item details...</div>;
+  }
+
+  if (!item) {
+    return (
+      <div className="text-center py-20">
+        <h2 className="text-2xl font-bold text-gray-600">Item not found</h2>
+        <Link to="/products" className="text-[#2d6a4f] hover:underline mt-4 block">Back to Menu</Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="flex gap-4 justify-between">
-      <div  className="flex w-full justify-center items-center">
-        <img src={product.images[0]} alt="product" />
-      </div>
-      <div className="product-info  flex flex-col gap-2 max-w-1/2 h-screen justify-center">
-        {/* Title */}
-        <h2 className="text-2xl">{product.title}</h2>
-        {/* Rating */}
-        <div className="flex gap-2 items-center">
-          <div className="flex gap-0.5">
-            <FaStar />
-            <FaStar />
-            <FaStar />
+    <div className="max-w-4xl mx-auto py-8">
+      <Link to="/products" className="text-[#2d6a4f] hover:underline mb-6 block">← Back to Menu</Link>
+      <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div className="flex flex-col md:flex-row">
+          <div className="md:w-1/2">
+            <img src={item.image} alt={item.name} className="w-full h-80 md:h-full object-cover" />
           </div>
-          <p> {product.rating} by {product.reviews.length} user</p>
-        </div>
-        {/* Price */}
-        <div className="flex gap-2 border border-blue-500 rounded-xl w-fit p-2">
-          <div >
-            <p className="text-lg">${discount(product.price , 10.48/100 )}</p>
-            <del className="text-red-700 opacity-60">${product.price}</del>
-          </div>
-          <div className="flex justify-center items-center flex-col text-red-700" >
-            <p>{parseInt(product.discountPercentage)}%</p> 
-            <p>DISCOUND</p>            
+          <div className="p-8 md:w-1/2 flex flex-col justify-between">
+            <div>
+              <span className="inline-block bg-[#f8f4f0] text-[#2d6a4f] px-3 py-1 rounded-full text-sm font-medium mb-3">{item.category}</span>
+              <h2 className="text-3xl font-bold text-[#1b4332]">{item.name}</h2>
+              <div className="flex items-center gap-2 mt-2">
+                <span className="text-yellow-500 text-xl">⭐</span>
+                <span className="font-semibold">{item.rating}</span>
+                <span className="text-gray-400">/ 5.0</span>
+              </div>
+              <p className="text-gray-600 mt-4 leading-relaxed">{item.description}</p>
+              <p className="text-3xl font-bold text-[#2d6a4f] mt-6">${item.price.toFixed(2)}</p>
+            </div>
+            <button onClick={handleAddToCart} className="btn btn-primary mt-6 w-full py-4 text-lg">
+              Add to Cart 🛒
+            </button>
           </div>
         </div>
-        {/* Desc */}
-        <p>{product.description}</p>
-        {/* Categories */}
-        <h3>Categories:</h3>
-        <div className="">
-          <p className="border w-fit p-1 border-blue-600 rounded-md bg-blue-500 text-white">{product.category}</p>
-        </div>
-        {/* Add to Cart Btn */}
-        <button onClick={handelAdding} className="btn">Add to cart 🛒</button>
       </div>
     </div>
-  )
+  );
 }
+
+export default ProductDetails;

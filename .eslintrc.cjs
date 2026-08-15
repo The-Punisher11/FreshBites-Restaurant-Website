@@ -17,5 +17,7 @@ module.exports = {
       'warn',
       { allowConstantExport: true },
     ],
+    // Add this line to disable prop-types validation:
+    'react/prop-types': 'off',
   },
-}
+};

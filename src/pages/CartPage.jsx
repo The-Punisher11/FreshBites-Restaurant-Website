@@ -1,60 +1,96 @@
-import { OrderSummary } from "../components/OrderSummary";
-import { useCart } from "../context/CartContext";
+import { Link } from 'react-router-dom';
+import useCart  from '../hooks/UseCart';
+import OrderSummary from '../categories/OrderSummary';
 
-export default function CartPage() {
-  const { items , removeFromCart , addToCart , decreaseQtyFromCart} = useCart();
+function CartPage() {
+  const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
 
-  // const total = items.reduce((sum, item) => sum + (item.price * item.qty) , 0);
-  // Equivalent to
   let total = 0;
-  for (let i = 0; i < items.length; i++) {
-    const element = items[i];
-    total = total + (element.price * element.qty )
+  for (let i = 0; i < cart.length; i++) {
+    total = total + cart[i].price * cart[i].quantity;
   }
 
-
-  if (!items.length) {
+  if (cart.length === 0) {
     return (
-      <div className="flex justify-center py-20 text-gray-500">
-        Your cart is empty.
+      <div className="text-center py-20">
+        <h2 className="text-3xl font-bold text-gray-600">Your cart is empty</h2>
+        <p className="text-gray-400 mt-2">No Items Added Yet.</p>
+        <Link to="/products" className="text-[#2d6a4f] hover:underline mt-4 block">
+          Browse our menu →
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <h1 className="mb-6 text-2xl font-bold">Your Cart</h1>
-      <div className="space-y-3">
-        {items.map((i) => (
-          <div
-            key={i.id}
-            className="flex items-center gap-4 rounded-lg border bg-white p-4 shadow-sm"
-          >
-            <img
-              src={i.image}
-              alt={i.title}
-              className="h-16 w-16 rounded-md object-cover"
-            />
+    <div className="py-8">
+      <h2 className="text-3xl font-bold text-[#2d6a4f] mb-6">Your Cart</h2>
 
-            <div className="flex-1">
-              <p className="font-medium">{i.title}</p>
-              <p className="text-gray-500">${i.price.toFixed(2)}</p>
-            </div>
+      <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex-1 bg-white rounded-2xl shadow-lg overflow-hidden">
+          <ul className="divide-y divide-[#e5e7eb]">
+            {cart.map(function (item) {
+              return (
+                <li key={item.id} className="flex flex-col md:flex-row items-center gap-4 p-6">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-20 w-20 object-cover rounded-xl"
+                  />
+                  <div className="flex-1">
+                    <h3 className="font-bold text-lg">{item.name}</h3>
+                    <p className="text-gray-500">${item.price.toFixed(2)}</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={function () {
+                        updateQuantity(item.id, item.quantity - 1);
+                      }}
+                      className="w-8 h-8 rounded-full border border-[#e5e7eb] hover:bg-[#f8f4f0] transition"
+                    >
+                      -
+                    </button>
+                    <span className="w-8 text-center font-semibold">{item.quantity}</span>
+                    <button
+                      onClick={function () {
+                        updateQuantity(item.id, item.quantity + 1);
+                      }}
+                      className="w-8 h-8 rounded-full border border-[#e5e7eb] hover:bg-[#f8f4f0] transition"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    onClick={function () {
+                      removeFromCart(item.id);
+                    }}
+                    className="text-red-500 hover:text-red-700 hover:underline transition"
+                  >
+                    Remove
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
-            <div className="flex flex-col gap-2">
-              <div className="flex justify-center items-center gap-2">
-                <button className="bg-[var(--brandColor)] border-[var(--brandColor)] text-white hover:bg-blue-800 hover:cursor-pointer border-2 rounded-full justify-center flex text-center items-center w-8 h-8" onClick={()=> addToCart(i) }>+</button>
-                <span>{i.qty}</span>
-                <button className="bg-[var(--brandColor)] border-[var(--brandColor)] text-white hover:bg-blue-800 hover:cursor-pointer border-2 rounded-full justify-center flex text-center items-center w-8 h-8" onClick={()=> decreaseQtyFromCart(i.id) }>-</button>
-              </div>
-            {/* Remove */}
-            <button className="border-[#64748b] border-2 btn" onClick={()=> removeFromCart(i.id)} >Remove from cart</button>
-            </div>
+        <div className="lg:w-80">
+          <OrderSummary items={cart} />
+          <div className="flex gap-3 mt-4">
+            <button
+              onClick={clearCart}
+              className="flex-1 bg-red-500 text-white px-6 py-3 rounded-xl hover:bg-red-700 transition font-medium"
+            >
+              Clear Cart
+            </button>
+            <button className="flex-1 bg-[#2d6a4f] text-white px-6 py-3 rounded-xl hover:bg-[#1b4332] transition font-medium">
+              Checkout →
+            </button>
           </div>
-        ))}
+        </div>
       </div>
-
-      <OrderSummary total={total} />
     </div>
   );
 }
+
+export default CartPage;

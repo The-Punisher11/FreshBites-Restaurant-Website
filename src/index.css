@@ -1,75 +1,89 @@
 @import "tailwindcss";
 
 :root {
-    --brandColor: #3b82f6;
-    --brandHoverColor: #0153d2e8;
-    --textColor:   #0f172a;
-    --textHoverColor: #fff;
-    --mutedColor:  #64748b;
-    --borderColor: #e7e7e7;
-    --radius: 10px;
-    --lg-radius: 20px;
-    --gap:    1.5rem;
+  --brandColor: #2d6a4f;
+  --brandHoverColor: #1b4332;
+  --textColor: #1a1a1a;
+  --textHoverColor: #ffffff;
+  --mutedColor: #6b7280;
+  --borderColor: #e5e7eb;
+  --radius: 12px;
+  --lg-radius: 24px;
+  --gap: 1.5rem;
+  --bgWarm: #f8f4f0;
 }
-
-.dark {
-    --brandColor: #f63b3b;
-    --brandHoverColor: #8201d2e8;
-    --textColor:   #0f172a;
-    --textHoverColor: #fff;
-    --mutedColor:  #64748b;
-    --radius: 10px;
-    --lg-radius: 20px;
-    --gap:    1.5rem; 
-}
-
 
 body {
-    color: var(--textColor);
+  color: var(--textColor);
+  background-color: var(--bgWarm);
 }
 
-.flex-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
-.center-title {
-    font-size: 1.5em;
-    text-align: center;
-    margin: 20px 0;
-}
-
-a {
-    text-decoration: none;
-}
-
-a.active {
-    color: var(--brandHoverColor);
-}
-
-
+/* --- BUTTONS --- */
 .btn {
-    all:unset;
-    margin-top: 0.6rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: var(--radius);
-    cursor: pointer;
-}
-
-
-.btn:hover {
-    background-color: var(--mutedColor);
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: var(--brandHoverColor);
+  padding: 0.625rem 1.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
 
 .btn-primary {
-    background: var(--brandColor); 
-    color: #fff; 
+  background-color: #2d6a4f;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #1b4332;
+  transform: scale(1.05);
 }
 
+.btn-outline {
+  border: 2px solid #2d6a4f;
+  color: #2d6a4f;
+  background-color: transparent;
+}
+.btn-outline:hover {
+  background-color: #2d6a4f;
+  color: #ffffff;
+}
+
+/* --- CATEGORY CARD --- */
+.category-card {
+  padding: 1.25rem;
+  border: 4px solid #2d6a4f;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+}
+.category-card:hover {
+  background-color: #2d6a4f;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* --- PRODUCT CARD --- */
+.product-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+.product-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- SECTION TITLE --- */
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2d6a4f;
+}
