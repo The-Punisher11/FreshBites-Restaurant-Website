@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import useCart  from '../hooks/UseCart';
-import OrderSummary from '../categories/OrderSummary';
+import OrderSummary from '../Categories/OrderSummary';
 
 function CartPage() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
